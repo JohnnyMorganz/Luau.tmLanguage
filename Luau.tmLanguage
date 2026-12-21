@@ -636,7 +636,13 @@
         <array>
           <dict>
             <key>match</key>
-            <string>\b(break|do|else|for|if|elseif|return|then|repeat|while|until|end|in|continue)\b</string>
+            <string>\b(break|do|else|for|if|elseif|return|then|repeat|while|until|end|in)\b</string>
+            <key>name</key>
+            <string>keyword.control.luau</string>
+          </dict>
+          <dict>
+            <key>match</key>
+            <string>\b(continue)\b(?!\s*(?:[=(\[.:,{"'`]|[-+*/%^]=|//=))</string>
             <key>name</key>
             <string>keyword.control.luau</string>
           </dict>

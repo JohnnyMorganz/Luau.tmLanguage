@@ -420,7 +420,11 @@
     "keyword": {
       "patterns": [
         {
-          "match": "\\b(break|do|else|for|if|elseif|return|then|repeat|while|until|end|in|continue)\\b",
+          "match": "\\b(break|do|else|for|if|elseif|return|then|repeat|while|until|end|in)\\b",
+          "name": "keyword.control.luau"
+        },
+        {
+          "match": "\\b(continue)\\b(?!\\s*(?:[=(\\[.:,{\"'`]|[-+*/%^]=|//=))",
           "name": "keyword.control.luau"
         },
         {

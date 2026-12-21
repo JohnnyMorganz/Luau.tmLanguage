@@ -226,7 +226,10 @@ repository:
 
   keyword:
     patterns:
-      - match: "\\b(break|do|else|for|if|elseif|return|then|repeat|while|until|end|in|continue)\\b"
+      - match: "\\b(break|do|else|for|if|elseif|return|then|repeat|while|until|end|in)\\b"
+        name: keyword.control.luau
+      # continue is only a keyword when it stands alone as a statement, not when it is called, indexed or assigned to
+      - match: "\\b(continue)\\b(?!\\s*(?:[=(\\[.:,{\"'`]|[-+*/%^]=|//=))"
         name: keyword.control.luau
       - match: "\\b(local)\\b"
         name: storage.modifier.local.luau
