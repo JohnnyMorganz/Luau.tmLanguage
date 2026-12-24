@@ -1431,6 +1431,61 @@
               </dict>
             </dict>
           </dict>
+          <dict>
+            <key>name</key>
+            <string>meta.attribute.luau</string>
+            <key>begin</key>
+            <string>(@\[)</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>keyword.operator.attribute.luau</string>
+              </dict>
+            </dict>
+            <key>end</key>
+            <string>(\])</string>
+            <key>endCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>keyword.operator.attribute.luau</string>
+              </dict>
+            </dict>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#comment</string>
+              </dict>
+              <dict>
+                <key>match</key>
+                <string>,</string>
+                <key>name</key>
+                <string>punctuation.separator.attribute.luau</string>
+              </dict>
+              <dict>
+                <key>match</key>
+                <string>\b[a-zA-Z_][a-zA-Z0-9_]*\b</string>
+                <key>name</key>
+                <string>storage.type.attribute.luau</string>
+              </dict>
+              <dict>
+                <key>include</key>
+                <string>#string</string>
+              </dict>
+              <dict>
+                <key>include</key>
+                <string>#parentheses</string>
+              </dict>
+              <dict>
+                <key>include</key>
+                <string>#table</string>
+              </dict>
+            </array>
+          </dict>
         </array>
       </dict>
     </dict>

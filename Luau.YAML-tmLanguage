@@ -488,9 +488,25 @@ repository:
 
   attribute:
     patterns:
-      # TODO: support parameters for attributes as defined in the RFC
       - name: meta.attribute.luau
         match: "(@)({{identifier}})"
         captures:
           "1": { name: keyword.operator.attribute.luau }
           "2": { name: storage.type.attribute.luau }
+      # Attribute lists, which can pass literal arguments: @[name, name("arg"), name { key = value }]
+      - name: meta.attribute.luau
+        begin: "(@\\[)"
+        beginCaptures:
+          "1": { name: keyword.operator.attribute.luau }
+        end: "(\\])"
+        endCaptures:
+          "1": { name: keyword.operator.attribute.luau }
+        patterns:
+          - include: "#comment"
+          - match: ","
+            name: punctuation.separator.attribute.luau
+          - match: "\\b{{identifier}}\\b"
+            name: storage.type.attribute.luau
+          - include: "#string"
+          - include: "#parentheses"
+          - include: "#table"

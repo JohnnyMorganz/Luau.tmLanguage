@@ -1,0 +1,392 @@
+original file
+-----------------------------------
+@[native]
+function a() end
+
+@[native, checked] local function b() end
+
+@[deprecated { reason = "Use c2 instead", use = "c2" }]
+function c() end
+
+@[deprecated("Use d2 instead")] function d() end
+
+@[deprecated "Use e2 instead", native] function e() end
+
+local f = @[native] function() end
+
+g(@[native] function() end)
+
+@native @[deprecated] function h() end
+
+@[
+  deprecated { reason = "multi-line" }, -- a comment
+  native
+]
+function i() end
+
+-----------------------------------
+
+>@[native]
+ ^^
+ source.luau meta.attribute.luau keyword.operator.attribute.luau
+   ^^^^^^
+   source.luau meta.attribute.luau storage.type.attribute.luau
+         ^
+         source.luau meta.attribute.luau keyword.operator.attribute.luau
+>function a() end
+ ^^^^^^^^
+ source.luau meta.function.luau keyword.control.luau
+         ^
+         source.luau meta.function.luau
+          ^
+          source.luau meta.function.luau entity.name.function.luau
+           ^
+           source.luau meta.function.luau meta.parameter.luau punctuation.definition.parameters.begin.luau
+            ^
+            source.luau meta.function.luau meta.parameter.luau punctuation.definition.parameters.end.luau
+             ^
+             source.luau
+              ^^^
+              source.luau keyword.control.luau
+>
+ ^
+ source.luau
+>@[native, checked] local function b() end
+ ^^
+ source.luau meta.attribute.luau keyword.operator.attribute.luau
+   ^^^^^^
+   source.luau meta.attribute.luau storage.type.attribute.luau
+         ^
+         source.luau meta.attribute.luau punctuation.separator.attribute.luau
+          ^
+          source.luau meta.attribute.luau
+           ^^^^^^^
+           source.luau meta.attribute.luau storage.type.attribute.luau
+                  ^
+                  source.luau meta.attribute.luau keyword.operator.attribute.luau
+                   ^
+                   source.luau
+                    ^^^^^
+                    source.luau meta.function.luau storage.modifier.local.luau
+                         ^
+                         source.luau meta.function.luau
+                          ^^^^^^^^
+                          source.luau meta.function.luau keyword.control.luau
+                                  ^
+                                  source.luau meta.function.luau
+                                   ^
+                                   source.luau meta.function.luau entity.name.function.luau
+                                    ^
+                                    source.luau meta.function.luau meta.parameter.luau punctuation.definition.parameters.begin.luau
+                                     ^
+                                     source.luau meta.function.luau meta.parameter.luau punctuation.definition.parameters.end.luau
+                                      ^
+                                      source.luau
+                                       ^^^
+                                       source.luau keyword.control.luau
+>
+ ^
+ source.luau
+>@[deprecated { reason = "Use c2 instead", use = "c2" }]
+ ^^
+ source.luau meta.attribute.luau keyword.operator.attribute.luau
+   ^^^^^^^^^^
+   source.luau meta.attribute.luau storage.type.attribute.luau
+             ^
+             source.luau meta.attribute.luau
+              ^
+              source.luau meta.attribute.luau punctuation.table.begin.luau
+               ^
+               source.luau meta.attribute.luau
+                ^^^^^^
+                source.luau meta.attribute.luau variable.other.readwrite.luau
+                      ^
+                      source.luau meta.attribute.luau
+                       ^
+                       source.luau meta.attribute.luau keyword.operator.assignment.luau
+                        ^
+                        source.luau meta.attribute.luau
+                         ^
+                         source.luau meta.attribute.luau string.quoted.double.luau
+                          ^^^^^^^^^^^^^^
+                          source.luau meta.attribute.luau string.quoted.double.luau
+                                        ^
+                                        source.luau meta.attribute.luau string.quoted.double.luau
+                                         ^
+                                         source.luau meta.attribute.luau punctuation.separator.fields.luau
+                                          ^
+                                          source.luau meta.attribute.luau
+                                           ^^^
+                                           source.luau meta.attribute.luau variable.other.readwrite.luau
+                                              ^
+                                              source.luau meta.attribute.luau
+                                               ^
+                                               source.luau meta.attribute.luau keyword.operator.assignment.luau
+                                                ^
+                                                source.luau meta.attribute.luau
+                                                 ^
+                                                 source.luau meta.attribute.luau string.quoted.double.luau
+                                                  ^^
+                                                  source.luau meta.attribute.luau string.quoted.double.luau
+                                                    ^
+                                                    source.luau meta.attribute.luau string.quoted.double.luau
+                                                     ^
+                                                     source.luau meta.attribute.luau
+                                                      ^
+                                                      source.luau meta.attribute.luau punctuation.table.end.luau
+                                                       ^
+                                                       source.luau meta.attribute.luau keyword.operator.attribute.luau
+>function c() end
+ ^^^^^^^^
+ source.luau meta.function.luau keyword.control.luau
+         ^
+         source.luau meta.function.luau
+          ^
+          source.luau meta.function.luau entity.name.function.luau
+           ^
+           source.luau meta.function.luau meta.parameter.luau punctuation.definition.parameters.begin.luau
+            ^
+            source.luau meta.function.luau meta.parameter.luau punctuation.definition.parameters.end.luau
+             ^
+             source.luau
+              ^^^
+              source.luau keyword.control.luau
+>
+ ^
+ source.luau
+>@[deprecated("Use d2 instead")] function d() end
+ ^^
+ source.luau meta.attribute.luau keyword.operator.attribute.luau
+   ^^^^^^^^^^
+   source.luau meta.attribute.luau storage.type.attribute.luau
+             ^
+             source.luau meta.attribute.luau punctuation.arguments.begin.luau
+              ^
+              source.luau meta.attribute.luau string.quoted.double.luau
+               ^^^^^^^^^^^^^^
+               source.luau meta.attribute.luau string.quoted.double.luau
+                             ^
+                             source.luau meta.attribute.luau string.quoted.double.luau
+                              ^
+                              source.luau meta.attribute.luau punctuation.arguments.end.luau
+                               ^
+                               source.luau meta.attribute.luau keyword.operator.attribute.luau
+                                ^
+                                source.luau
+                                 ^^^^^^^^
+                                 source.luau meta.function.luau keyword.control.luau
+                                         ^
+                                         source.luau meta.function.luau
+                                          ^
+                                          source.luau meta.function.luau entity.name.function.luau
+                                           ^
+                                           source.luau meta.function.luau meta.parameter.luau punctuation.definition.parameters.begin.luau
+                                            ^
+                                            source.luau meta.function.luau meta.parameter.luau punctuation.definition.parameters.end.luau
+                                             ^
+                                             source.luau
+                                              ^^^
+                                              source.luau keyword.control.luau
+>
+ ^
+ source.luau
+>@[deprecated "Use e2 instead", native] function e() end
+ ^^
+ source.luau meta.attribute.luau keyword.operator.attribute.luau
+   ^^^^^^^^^^
+   source.luau meta.attribute.luau storage.type.attribute.luau
+             ^
+             source.luau meta.attribute.luau
+              ^
+              source.luau meta.attribute.luau string.quoted.double.luau
+               ^^^^^^^^^^^^^^
+               source.luau meta.attribute.luau string.quoted.double.luau
+                             ^
+                             source.luau meta.attribute.luau string.quoted.double.luau
+                              ^
+                              source.luau meta.attribute.luau punctuation.separator.attribute.luau
+                               ^
+                               source.luau meta.attribute.luau
+                                ^^^^^^
+                                source.luau meta.attribute.luau storage.type.attribute.luau
+                                      ^
+                                      source.luau meta.attribute.luau keyword.operator.attribute.luau
+                                       ^
+                                       source.luau
+                                        ^^^^^^^^
+                                        source.luau meta.function.luau keyword.control.luau
+                                                ^
+                                                source.luau meta.function.luau
+                                                 ^
+                                                 source.luau meta.function.luau entity.name.function.luau
+                                                  ^
+                                                  source.luau meta.function.luau meta.parameter.luau punctuation.definition.parameters.begin.luau
+                                                   ^
+                                                   source.luau meta.function.luau meta.parameter.luau punctuation.definition.parameters.end.luau
+                                                    ^
+                                                    source.luau
+                                                     ^^^
+                                                     source.luau keyword.control.luau
+>
+ ^
+ source.luau
+>local f = @[native] function() end
+ ^^^^^
+ source.luau storage.modifier.local.luau
+      ^
+      source.luau
+       ^
+       source.luau variable.other.readwrite.luau
+        ^
+        source.luau
+         ^
+         source.luau keyword.operator.assignment.luau
+          ^
+          source.luau
+           ^^
+           source.luau meta.attribute.luau keyword.operator.attribute.luau
+             ^^^^^^
+             source.luau meta.attribute.luau storage.type.attribute.luau
+                   ^
+                   source.luau meta.attribute.luau keyword.operator.attribute.luau
+                    ^
+                    source.luau
+                     ^^^^^^^^
+                     source.luau meta.function.luau keyword.control.luau
+                             ^
+                             source.luau meta.function.luau meta.parameter.luau punctuation.definition.parameters.begin.luau
+                              ^
+                              source.luau meta.function.luau meta.parameter.luau punctuation.definition.parameters.end.luau
+                               ^
+                               source.luau
+                                ^^^
+                                source.luau keyword.control.luau
+>
+ ^
+ source.luau
+>g(@[native] function() end)
+ ^
+ source.luau entity.name.function.luau
+  ^
+  source.luau punctuation.arguments.begin.luau
+   ^^
+   source.luau meta.attribute.luau keyword.operator.attribute.luau
+     ^^^^^^
+     source.luau meta.attribute.luau storage.type.attribute.luau
+           ^
+           source.luau meta.attribute.luau keyword.operator.attribute.luau
+            ^
+            source.luau
+             ^^^^^^^^
+             source.luau meta.function.luau keyword.control.luau
+                     ^
+                     source.luau meta.function.luau meta.parameter.luau punctuation.definition.parameters.begin.luau
+                      ^
+                      source.luau meta.function.luau meta.parameter.luau punctuation.definition.parameters.end.luau
+                       ^
+                       source.luau
+                        ^^^
+                        source.luau keyword.control.luau
+                           ^
+                           source.luau punctuation.arguments.end.luau
+>
+ ^
+ source.luau
+>@native @[deprecated] function h() end
+ ^
+ source.luau meta.attribute.luau keyword.operator.attribute.luau
+  ^^^^^^
+  source.luau meta.attribute.luau storage.type.attribute.luau
+        ^
+        source.luau
+         ^^
+         source.luau meta.attribute.luau keyword.operator.attribute.luau
+           ^^^^^^^^^^
+           source.luau meta.attribute.luau storage.type.attribute.luau
+                     ^
+                     source.luau meta.attribute.luau keyword.operator.attribute.luau
+                      ^
+                      source.luau
+                       ^^^^^^^^
+                       source.luau meta.function.luau keyword.control.luau
+                               ^
+                               source.luau meta.function.luau
+                                ^
+                                source.luau meta.function.luau entity.name.function.luau
+                                 ^
+                                 source.luau meta.function.luau meta.parameter.luau punctuation.definition.parameters.begin.luau
+                                  ^
+                                  source.luau meta.function.luau meta.parameter.luau punctuation.definition.parameters.end.luau
+                                   ^
+                                   source.luau
+                                    ^^^
+                                    source.luau keyword.control.luau
+>
+ ^
+ source.luau
+>@[
+ ^^
+ source.luau meta.attribute.luau keyword.operator.attribute.luau
+>  deprecated { reason = "multi-line" }, -- a comment
+ ^^
+ source.luau meta.attribute.luau
+   ^^^^^^^^^^
+   source.luau meta.attribute.luau storage.type.attribute.luau
+             ^
+             source.luau meta.attribute.luau
+              ^
+              source.luau meta.attribute.luau punctuation.table.begin.luau
+               ^
+               source.luau meta.attribute.luau
+                ^^^^^^
+                source.luau meta.attribute.luau variable.other.readwrite.luau
+                      ^
+                      source.luau meta.attribute.luau
+                       ^
+                       source.luau meta.attribute.luau keyword.operator.assignment.luau
+                        ^
+                        source.luau meta.attribute.luau
+                         ^
+                         source.luau meta.attribute.luau string.quoted.double.luau
+                          ^^^^^^^^^^
+                          source.luau meta.attribute.luau string.quoted.double.luau
+                                    ^
+                                    source.luau meta.attribute.luau string.quoted.double.luau
+                                     ^
+                                     source.luau meta.attribute.luau
+                                      ^
+                                      source.luau meta.attribute.luau punctuation.table.end.luau
+                                       ^
+                                       source.luau meta.attribute.luau punctuation.separator.attribute.luau
+                                        ^
+                                        source.luau meta.attribute.luau
+                                         ^^
+                                         source.luau meta.attribute.luau comment.line.double-dash.luau
+                                           ^^^^^^^^^^
+                                           source.luau meta.attribute.luau comment.line.double-dash.luau
+>  native
+ ^^
+ source.luau meta.attribute.luau
+   ^^^^^^
+   source.luau meta.attribute.luau storage.type.attribute.luau
+>]
+ ^
+ source.luau meta.attribute.luau keyword.operator.attribute.luau
+>function i() end
+ ^^^^^^^^
+ source.luau meta.function.luau keyword.control.luau
+         ^
+         source.luau meta.function.luau
+          ^
+          source.luau meta.function.luau entity.name.function.luau
+           ^
+           source.luau meta.function.luau meta.parameter.luau punctuation.definition.parameters.begin.luau
+            ^
+            source.luau meta.function.luau meta.parameter.luau punctuation.definition.parameters.end.luau
+             ^
+             source.luau
+              ^^^
+              source.luau keyword.control.luau
+>
+ ^
+ source.luau
