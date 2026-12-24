@@ -295,7 +295,7 @@ repository:
         name: constant.language.boolean.false.luau
       - match: "(?<![^.]\\.|:)\\b(true)\\b"
         name: constant.language.boolean.true.luau
-      - match: "(?<![^.]\\.|:)\\b(nil(?!:))\\b"
+      - match: "(?<![^.]\\.|:)\\b(nil(?!:(?!:)))\\b"
         name: constant.language.nil.luau
 
   comment:

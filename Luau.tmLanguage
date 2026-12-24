@@ -834,7 +834,7 @@
           </dict>
           <dict>
             <key>match</key>
-            <string>(?&lt;![^.]\.|:)\b(nil(?!:))\b</string>
+            <string>(?&lt;![^.]\.|:)\b(nil(?!:(?!:)))\b</string>
             <key>name</key>
             <string>constant.language.nil.luau</string>
           </dict>
