@@ -550,7 +550,7 @@
           "name": "constant.language.boolean.true.luau"
         },
         {
-          "match": "(?<![^.]\\.|:)\\b(nil(?!:))\\b",
+          "match": "(?<![^.]\\.|:)\\b(nil(?!:(?!:)))\\b",
           "name": "constant.language.nil.luau"
         }
       ]
