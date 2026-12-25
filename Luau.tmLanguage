@@ -297,7 +297,7 @@
       <key>const-declaration</key>
       <dict>
         <key>begin</key>
-        <string>\b(?:(export)\s+)?(const)\b</string>
+        <string>(?&lt;![.:])\b(?:(export)\s+)?(const)\b(?=\s+(?!(?:and|or|then|do|else|elseif|end|in|until)\b)[a-zA-Z_][a-zA-Z0-9_]*)</string>
         <key>end</key>
         <string>(?=\s*[=;]|\s*$)</string>
         <key>beginCaptures</key>
@@ -654,7 +654,7 @@
           </dict>
           <dict>
             <key>match</key>
-            <string>\b(const)\b</string>
+            <string>(?&lt;![.:])\b(const)\b(?=\s+(?!(?:and|or|then|do|else|elseif|end|in|until)\b)[a-zA-Z_][a-zA-Z0-9_]*)</string>
             <key>name</key>
             <string>storage.modifier.const.luau</string>
           </dict>

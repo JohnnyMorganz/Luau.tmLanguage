@@ -105,7 +105,9 @@ repository:
         match: "\\b({{identifier}})\\b"
 
   const-declaration:
-    begin: "\\b(?:(export)\\s+)?(const)\\b"
+    # const is only a keyword when a name follows it, as in `const x = 1`. Otherwise it is an ordinary
+    # identifier: `const = 1`, `const(1)`, `t.const`, `print(const)`, `const and x`
+    begin: "(?<![.:])\\b(?:(export)\\s+)?(const)\\b(?=\\s+(?!(?:and|or|then|do|else|elseif|end|in|until)\\b){{identifier}})"
     end: "(?=\\s*[=;]|\\s*$)"
     beginCaptures:
       "1": { name: storage.modifier.visibility.luau }
@@ -233,7 +235,8 @@ repository:
         name: keyword.control.luau
       - match: "\\b(local)\\b"
         name: storage.modifier.local.luau
-      - match: "\\b(const)\\b"
+      # like the declaration above, const is only a keyword when a name follows it
+      - match: "(?<![.:])\\b(const)\\b(?=\\s+(?!(?:and|or|then|do|else|elseif|end|in|until)\\b){{identifier}})"
         name: storage.modifier.const.luau
       - match: "\\b(function)\\b(?![,:])"
         name: keyword.control.luau
