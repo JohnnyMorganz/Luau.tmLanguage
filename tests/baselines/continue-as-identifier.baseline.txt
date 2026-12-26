@@ -1,0 +1,250 @@
+original file
+-----------------------------------
+-- continue is a keyword only when it stands alone as a statement
+for i = 1, 10 do
+  if i % 2 == 0 then continue end
+  continue -- skip the rest
+end
+
+-- otherwise it is an ordinary identifier
+continue = 1
+continue += 1
+continue //= 2
+continue, other = 1, 2
+continue.field = true
+continue[1] = "x"
+continue()
+continue:method()
+continue "text"
+continue { key = 1 }
+
+-----------------------------------
+
+>-- continue is a keyword only when it stands alone as a statement
+ ^^
+ source.luau comment.line.double-dash.luau
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   source.luau comment.line.double-dash.luau
+>for i = 1, 10 do
+ ^^^
+ source.luau keyword.control.luau
+    ^
+    source.luau
+     ^
+     source.luau variable.parameter.luau
+      ^
+      source.luau
+       ^
+       source.luau keyword.operator.assignment.luau
+        ^
+        source.luau
+         ^
+         source.luau constant.numeric.decimal.luau
+          ^^
+          source.luau
+            ^^
+            source.luau constant.numeric.decimal.luau
+              ^
+              source.luau
+               ^^
+               source.luau keyword.control.luau
+>  if i % 2 == 0 then continue end
+ ^^
+ source.luau
+   ^^
+   source.luau keyword.control.luau
+     ^
+     source.luau
+      ^
+      source.luau variable.other.readwrite.luau
+       ^
+       source.luau
+        ^
+        source.luau keyword.operator.arithmetic.luau
+         ^
+         source.luau
+          ^
+          source.luau constant.numeric.decimal.luau
+           ^
+           source.luau
+            ^^
+            source.luau keyword.operator.comparison.luau
+              ^
+              source.luau
+               ^
+               source.luau constant.numeric.decimal.luau
+                ^
+                source.luau
+                 ^^^^
+                 source.luau keyword.control.luau
+                     ^
+                     source.luau
+                      ^^^^^^^^
+                      source.luau keyword.control.luau
+                              ^
+                              source.luau
+                               ^^^
+                               source.luau keyword.control.luau
+>  continue -- skip the rest
+ ^^
+ source.luau
+   ^^^^^^^^
+   source.luau keyword.control.luau
+           ^
+           source.luau
+            ^^
+            source.luau comment.line.double-dash.luau
+              ^^^^^^^^^^^^^^
+              source.luau comment.line.double-dash.luau
+>end
+ ^^^
+ source.luau keyword.control.luau
+>
+ ^
+ source.luau
+>-- otherwise it is an ordinary identifier
+ ^^
+ source.luau comment.line.double-dash.luau
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   source.luau comment.line.double-dash.luau
+>continue = 1
+ ^^^^^^^^
+ source.luau variable.other.readwrite.luau
+         ^
+         source.luau
+          ^
+          source.luau keyword.operator.assignment.luau
+           ^
+           source.luau
+            ^
+            source.luau constant.numeric.decimal.luau
+>continue += 1
+ ^^^^^^^^
+ source.luau variable.other.readwrite.luau
+         ^
+         source.luau
+          ^^
+          source.luau keyword.operator.assignment.luau
+            ^
+            source.luau
+             ^
+             source.luau constant.numeric.decimal.luau
+>continue //= 2
+ ^^^^^^^^
+ source.luau variable.other.readwrite.luau
+         ^
+         source.luau
+          ^^^
+          source.luau keyword.operator.assignment.luau
+             ^
+             source.luau
+              ^
+              source.luau constant.numeric.decimal.luau
+>continue, other = 1, 2
+ ^^^^^^^^
+ source.luau variable.other.readwrite.luau
+         ^^
+         source.luau
+           ^^^^^
+           source.luau variable.other.readwrite.luau
+                ^
+                source.luau
+                 ^
+                 source.luau keyword.operator.assignment.luau
+                  ^
+                  source.luau
+                   ^
+                   source.luau constant.numeric.decimal.luau
+                    ^^
+                    source.luau
+                      ^
+                      source.luau constant.numeric.decimal.luau
+>continue.field = true
+ ^^^^^^^^
+ source.luau variable.other.readwrite.luau
+         ^
+         source.luau
+          ^^^^^
+          source.luau variable.other.property.luau
+               ^
+               source.luau
+                ^
+                source.luau keyword.operator.assignment.luau
+                 ^
+                 source.luau
+                  ^^^^
+                  source.luau constant.language.boolean.true.luau
+>continue[1] = "x"
+ ^^^^^^^^
+ source.luau variable.other.readwrite.luau
+         ^
+         source.luau
+          ^
+          source.luau constant.numeric.decimal.luau
+           ^^
+           source.luau
+             ^
+             source.luau keyword.operator.assignment.luau
+              ^
+              source.luau
+               ^
+               source.luau string.quoted.double.luau
+                ^
+                source.luau string.quoted.double.luau
+                 ^
+                 source.luau string.quoted.double.luau
+>continue()
+ ^^^^^^^^
+ source.luau entity.name.function.luau
+         ^
+         source.luau punctuation.arguments.begin.luau
+          ^
+          source.luau punctuation.arguments.end.luau
+>continue:method()
+ ^^^^^^^^
+ source.luau variable.other.readwrite.luau
+         ^
+         source.luau
+          ^^^^^^
+          source.luau entity.name.function.luau
+                ^
+                source.luau punctuation.arguments.begin.luau
+                 ^
+                 source.luau punctuation.arguments.end.luau
+>continue "text"
+ ^^^^^^^^
+ source.luau entity.name.function.luau
+         ^
+         source.luau
+          ^
+          source.luau string.quoted.double.luau
+           ^^^^
+           source.luau string.quoted.double.luau
+               ^
+               source.luau string.quoted.double.luau
+>continue { key = 1 }
+ ^^^^^^^^
+ source.luau entity.name.function.luau
+         ^
+         source.luau
+          ^
+          source.luau punctuation.table.begin.luau
+           ^
+           source.luau
+            ^^^
+            source.luau variable.other.readwrite.luau
+               ^
+               source.luau
+                ^
+                source.luau keyword.operator.assignment.luau
+                 ^
+                 source.luau
+                  ^
+                  source.luau constant.numeric.decimal.luau
+                   ^
+                   source.luau
+                    ^
+                    source.luau punctuation.table.end.luau
+>
+ ^
+ source.luau
