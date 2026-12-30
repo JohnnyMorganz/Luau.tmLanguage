@@ -1,0 +1,144 @@
+original file
+-----------------------------------
+local a = nil
+local b = nil::any
+local c = nil :: any
+local d = nil ::any
+local e = nil:: any
+local f = (nil::any) :: string
+
+-----------------------------------
+
+>local a = nil
+ ^^^^^
+ source.luau storage.modifier.local.luau
+      ^
+      source.luau
+       ^
+       source.luau variable.other.readwrite.luau
+        ^
+        source.luau
+         ^
+         source.luau keyword.operator.assignment.luau
+          ^
+          source.luau
+           ^^^
+           source.luau constant.language.nil.luau
+>local b = nil::any
+ ^^^^^
+ source.luau storage.modifier.local.luau
+      ^
+      source.luau
+       ^
+       source.luau variable.other.readwrite.luau
+        ^
+        source.luau
+         ^
+         source.luau keyword.operator.assignment.luau
+          ^
+          source.luau
+           ^^^
+           source.luau constant.language.nil.luau
+              ^^
+              source.luau keyword.operator.typecast.luau
+                ^^^
+                source.luau support.type.primitive.luau
+>local c = nil :: any
+ ^^^^^
+ source.luau storage.modifier.local.luau
+      ^
+      source.luau
+       ^
+       source.luau variable.other.readwrite.luau
+        ^
+        source.luau
+         ^
+         source.luau keyword.operator.assignment.luau
+          ^
+          source.luau
+           ^^^
+           source.luau constant.language.nil.luau
+              ^
+              source.luau
+               ^^
+               source.luau keyword.operator.typecast.luau
+                 ^
+                 source.luau
+                  ^^^
+                  source.luau support.type.primitive.luau
+>local d = nil ::any
+ ^^^^^
+ source.luau storage.modifier.local.luau
+      ^
+      source.luau
+       ^
+       source.luau variable.other.readwrite.luau
+        ^
+        source.luau
+         ^
+         source.luau keyword.operator.assignment.luau
+          ^
+          source.luau
+           ^^^
+           source.luau constant.language.nil.luau
+              ^
+              source.luau
+               ^^
+               source.luau keyword.operator.typecast.luau
+                 ^^^
+                 source.luau support.type.primitive.luau
+>local e = nil:: any
+ ^^^^^
+ source.luau storage.modifier.local.luau
+      ^
+      source.luau
+       ^
+       source.luau variable.other.readwrite.luau
+        ^
+        source.luau
+         ^
+         source.luau keyword.operator.assignment.luau
+          ^
+          source.luau
+           ^^^
+           source.luau constant.language.nil.luau
+              ^^
+              source.luau keyword.operator.typecast.luau
+                ^
+                source.luau
+                 ^^^
+                 source.luau support.type.primitive.luau
+>local f = (nil::any) :: string
+ ^^^^^
+ source.luau storage.modifier.local.luau
+      ^
+      source.luau
+       ^
+       source.luau variable.other.readwrite.luau
+        ^
+        source.luau
+         ^
+         source.luau keyword.operator.assignment.luau
+          ^
+          source.luau
+           ^
+           source.luau punctuation.arguments.begin.luau
+            ^^^
+            source.luau constant.language.nil.luau
+               ^^
+               source.luau keyword.operator.typecast.luau
+                 ^^^
+                 source.luau support.type.primitive.luau
+                    ^
+                    source.luau punctuation.arguments.end.luau
+                     ^
+                     source.luau
+                      ^^
+                      source.luau keyword.operator.typecast.luau
+                        ^
+                        source.luau
+                         ^^^^^^
+                         source.luau support.type.primitive.luau
+>
+ ^
+ source.luau
