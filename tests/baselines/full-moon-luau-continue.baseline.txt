@@ -39,7 +39,7 @@ local continue = 4
  source.luau
 >continue()
  ^^^^^^^^
- source.luau keyword.control.luau
+ source.luau entity.name.function.luau
          ^
          source.luau punctuation.arguments.begin.luau
           ^
